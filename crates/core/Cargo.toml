@@ -1,0 +1,25 @@
+[package]
+name = "itosiki-core"
+version.workspace = true
+edition = "2021"
+rust-version.workspace = true
+description = "Itosiki PDFの編集内容・ページの並べ替え・検索・保存（画面に依存しない部分）"
+license-file.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64 = "0.23"
+encoding_rs = "0.8"
+flate2 = "1"
+i_overlay = "9.5"
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+memchr = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+subsetter = "0.2.6"
+ttf-parser = "0.25.1"
+unicode-normalization = "0.1"
+itosiki-engine = { path = "../engine" }
+
+[lints.rust]
+unsafe_code = "deny"

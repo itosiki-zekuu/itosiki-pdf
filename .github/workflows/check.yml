@@ -1,0 +1,30 @@
+# 確認と、Windows向けの配る物の作成。手で始めたときと、プルリクエストで動く
+name: check
+
+on:
+  workflow_dispatch:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo xtask dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify release files and compute SHA-256
+        run: python scripts/check_dist.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ItosikiPDF-windows-x64
+          path: |
+            target/ItosikiPDF-*-setup.exe
+            target/ItosikiPDF-*-portable.zip
+            target/latest.json
+            target/SHA256SUMS.txt
+          if-no-files-found: error

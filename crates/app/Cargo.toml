@@ -1,0 +1,46 @@
+[package]
+name = "itosiki-pdf"
+version.workspace = true
+edition = "2024"
+rust-version.workspace = true
+description = "Itosiki PDFの画面（GPUI）"
+license-file.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ItosikiPDF"
+path = "src/main.rs"
+
+[dependencies]
+itosiki-core = { path = "../core" }
+itosiki-cli = { path = "../cli" }
+gpui = "0.3"
+gpui_platform = "0.3"
+image = { version = "0.25", default-features = false }
+raw-window-handle = "0.6"
+semver = { version = "1", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+smallvec = "1"
+unicode-segmentation = "1"
+
+# exeのアイコン
+[build-dependencies]
+embed-resource = "3"
+
+# 画面を開けなかったときの知らせと、印刷
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "0.15", default-features = false }
+windows = { version = "0.62", features = [
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Printing",
+    "Win32_Storage_Xps",
+    "Win32_System_Com",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+] }
+
+# NAS（Linux）で画面を確かめるため。指定しないと画面なしで動く
+[target.'cfg(target_os = "linux")'.dependencies]
+gpui_platform = { version = "0.3", features = ["x11"] }

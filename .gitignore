@@ -1,0 +1,8 @@
+# ビルドの道具と成果物
+/target/
+/.build
+*.zip
+
+# 作業内容の自動保存（各PDFの隣にできる）
+*.erase.json
+__pycache__/

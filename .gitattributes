@@ -1,0 +1,8 @@
+* text=auto
+# Windows のバッチ・PowerShell は CRLF のまま（LFだと cmd が誤動作することがある）
+*.bat eol=crlf
+*.ps1 eol=crlf
+*.ico binary
+*.png binary
+# 手を加えた写しは、元の形のまま持つ
+vendor/** -text

@@ -1,0 +1,3 @@
+0feca998b830d48a5dafee84b5786b44dfda760610c1bff67ab6bf7b2bd2accc  ItosikiPDF-1.0.0-beta.16-setup.exe
+ca0b4e71a2eb5e1d7983e3c3aec87818e165cc7bf5aa3b95dc7e71fb9b9b95bd  ItosikiPDF-1.0.0-beta.16-portable.zip
+cda403f586b7af05e4cd4ca2c2b933e0b86ab2227ad8feb26219cf375f64b9e2  latest.json

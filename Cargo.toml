@@ -1,0 +1,37 @@
+[workspace]
+members = ["crates/*", "xtask"]
+default-members = ["crates/app"]
+exclude = ["vendor"]
+resolver = "3"
+
+[workspace.package]
+version = "1.0.0-beta.16"
+license-file = "LICENSE.md"
+rust-version = "1.100"
+publish = false
+
+# 手を加えた写し。変更点は vendor/README.md
+[patch.crates-io]
+hayro = { path = "vendor/hayro" }
+hayro-interpret = { path = "vendor/hayro-interpret" }
+hayro-font = { path = "vendor/hayro-font" }
+gpui_platform_windows = { path = "vendor/gpui_platform_windows" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+# PDFの処理で問題が起きても、作業中の画面ごと落とさない
+panic = "unwind"
+
+# PDFの描画は最適化なしだと遅すぎて試験に時間がかかる
+[profile.dev]
+opt-level = 1
+
+# 動作確認用。release と同じ最適化で、仕上げの結合だけ省いて早く作る
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+strip = false

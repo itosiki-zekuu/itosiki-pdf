@@ -1,0 +1,28 @@
+[package]
+name = "itosiki-setup"
+version.workspace = true
+edition = "2024"
+rust-version.workspace = true
+description = "Itosiki PDFのインストーラー"
+license-file.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "ItosikiPDF-setup"
+path = "src/main.rs"
+
+[dependencies]
+flate2 = "1"
+
+[target.'cfg(windows)'.dependencies]
+rfd = { version = "0.15", default-features = false }
+windows = { version = "0.62", features = [
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_UI_Shell",
+] }
+windows-registry = "0.6"
+
+# exeのアイコン
+[build-dependencies]
+embed-resource = "3"
